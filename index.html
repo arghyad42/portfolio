@@ -3,305 +3,650 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="Arghya Das - PhD Student in Biology - Research Scientist, Molecular Biologist, and Science Enthusiast" />
+        <meta name="description" content="Arghya Das — PhD Student in Biology at McGill University (Moon Lab). Investigating cytoplasmic DNA, ER homeostasis, IRE1 signaling, and nuclear envelope dynamics in Drosophila." />
         <meta name="author" content="Arghya Das" />
-        <title>Arghya Das - Biology Research Portfolio</title>
+        <meta property="og:title" content="Arghya Das — Biology Research Portfolio" />
+        <meta property="og:description" content="PhD Student in Biology at McGill University investigating cytoplasmic DNA, ER homeostasis, and nuclear envelope dynamics using Drosophila and super-resolution microscopy." />
+        <meta property="og:type" content="website" />
+        <meta name="theme-color" content="#0d1014" />
+        <title>Arghya Das — Biology Research Portfolio</title>
         <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-        <!-- Font Awesome icons (free version)-->
+        <!-- Font Awesome icons (free version) -->
         <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
-        <!-- Google fonts-->
-        <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
-        <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
-        <!-- Core theme CSS (includes Bootstrap)-->
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+        <!-- Core theme CSS (Bootstrap 5) & Custom Portfolio Styles -->
         <link href="css/styles.css" rel="stylesheet" />
+        <link href="css/custom.css" rel="stylesheet" />
     </head>
     <body id="page-top">
-        <!-- Navigation-->
-        <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+        <!-- Scroll progress bar -->
+        <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
             <div class="container px-4 px-lg-5">
-                <a class="navbar-brand" href="#page-top">Arghya Das</a>
-                <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-                    Menu
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#page-top">
+                    <span class="brand-dot" aria-hidden="true"></span>
+                    <span>Arghya Das</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="me-1">Menu</span>
                     <i class="fas fa-bars"></i>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarResponsive">
-                    <ul class="navbar-nav ms-auto">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
                         <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
                         <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#research">Experience</a></li>
                         <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
                         <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                        <!-- Tip: To link a PDF directly, place your file at assets/Arghya_Das_CV.pdf and update href below -->
+                        <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                            <a class="btn btn-nav-cv" href="mailto:arghya.das@mail.mcgill.ca?subject=CV%20Request%20%E2%80%94%20Arghya%20Das">
+                                <i class="fas fa-file-lines me-1" aria-hidden="true"></i>Request CV
+                            </a>
+                        </li>
                     </ul>
                 </div>
             </div>
         </nav>
-        <!-- Masthead-->
+
+        <!-- Masthead / Hero -->
         <header class="masthead">
-            <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
-                <div class="d-flex justify-content-center">
-                    <div class="text-center">
-                        <h1 class="mx-auto my-0 text-uppercase">Arghya Das</h1>
-                        <h2 class="text-white-50 mx-auto mt-2 mb-5">PhD Student in Biology</h2>
-                        <p class="text-white-50 mb-4">Passionate about unraveling the mysteries of life through cutting-edge research and innovative scientific approaches</p>
-                        <a class="btn btn-primary me-3" href="#about">Learn More</a>
-                        <a class="btn btn-outline-light" href="#contact">Get In Touch</a>
+            <div class="hero-grid-overlay" aria-hidden="true"></div>
+            <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center position-relative">
+                <div class="hero-content text-center">
+                    <div class="hero-eyebrow mb-4">
+                        <span class="eyebrow-pulse" aria-hidden="true"></span>
+                        <span>PhD Student in Biology &middot; Moon Lab, McGill University</span>
+                    </div>
+                    <h1 class="mx-auto my-0 text-uppercase">Arghya Das</h1>
+                    <p class="hero-subtitle mx-auto mt-4 mb-4">
+                        Investigating how cytoplasmic DNA and E2F signaling regulate endoplasmic reticulum homeostasis and nuclear envelope dynamics in <em>Drosophila</em>.
+                    </p>
+                    <div class="hero-actions d-flex flex-wrap justify-content-center gap-3 mt-4">
+                        <a class="btn btn-accent" href="#projects">
+                            <i class="fas fa-microscope me-2" aria-hidden="true"></i>Explore Research
+                        </a>
+                        <a class="btn btn-ghost" href="#publications">
+                            <i class="fas fa-book-open me-2" aria-hidden="true"></i>Publications
+                        </a>
+                        <a class="btn btn-ghost" href="mailto:arghya.das@mail.mcgill.ca?subject=CV%20Request%20%E2%80%94%20Arghya%20Das">
+                            <i class="fas fa-envelope me-2" aria-hidden="true"></i>Get In Touch
+                        </a>
+                    </div>
+
+                    <div class="hero-snapshot row g-3 justify-content-center mt-5">
+                        <div class="col-6 col-md-3">
+                            <div class="snapshot-item">
+                                <span class="snapshot-label">Model System</span>
+                                <span class="snapshot-value"><em>Drosophila</em> SGs</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="snapshot-item">
+                                <span class="snapshot-label">Core Focus</span>
+                                <span class="snapshot-value">cytoDNA &amp; ER Stress</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="snapshot-item">
+                                <span class="snapshot-label">Imaging</span>
+                                <span class="snapshot-value">STED &amp; Live Imaging</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="snapshot-item">
+                                <span class="snapshot-label">Location</span>
+                                <span class="snapshot-value">Montréal, QC</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </header>
-        <!-- About-->
-        <section class="about-section text-center" id="about">
+
+        <!-- About -->
+        <section class="portfolio-section section-surface" id="about">
             <div class="container px-4 px-lg-5">
-                <div class="row gx-4 gx-lg-5 justify-content-center">
-                    <div class="col-lg-8">
-                        <h2 class="text-white mb-4">About Me</h2>
-                        <p class="text-white-50 mb-4 text-justify">
-                            I have been a PhD student in the Moon Lab since Winter 2023. I am from India, and I received my MSc in Biology at the Indian Institute of Science Education and Research Bhopal. Understanding how the presence of cytoplasmic DNA disrupts endoplasmic reticulum homeostasis is the primary focus of my PhD project. DNA is stored in the nucleus of all eukaryotic cells. However, in certain diseases, it can escape into the cytoplasm and cause pathologic conditions. Drosophila salivary glands (SGs) are specialized organs that produces numerous essential proteins. Drosophila SGs accomplish this through an unusual cell cycle called endoreplication, which increases the amount of DNA in each cell. This allows each cell to have several times as much DNA as a typical human cell, or more than a thousand copies of its genome. For this reason, Drosophila SGs are a highly useful in vivo model for investigating DNA biology. The time I don't spend in the lab is spent learning economics, physics, sketching, playing chess, watching sci-fi movies, and experimenting in the kitchen.
-                        </p>
-                        <p class="text-white-50">
-                            When I'm not in the lab, you can find me reading the latest scientific literature, attending conferences, 
-                            or mentoring undergraduate students in their research projects.
-                        </p>
+                <div class="section-header text-center mb-5">
+                    <span class="section-eyebrow">Background</span>
+                    <h2 class="section-title">About Me</h2>
+                </div>
+
+                <div class="row g-4 g-lg-5 align-items-start">
+                    <div class="col-lg-7">
+                        <div class="about-narrative">
+                            <p>
+                                I have been a PhD student in the <a href="https://moonlabmcgill.wordpress.com" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Moon Lab</a> at McGill University since Winter 2023. Originally from India, I completed my BS-MS dual degree in Biology at the Indian Institute of Science Education and Research (IISER) Bhopal.
+                            </p>
+                            <p>
+                                My doctoral research centers on how cytoplasmic DNA (cytoDNA) disrupts endoplasmic reticulum (ER) homeostasis. While eukaryotic DNA normally remains inside the nucleus, cellular stress or disease can cause it to escape into the cytoplasm and trigger pathology. To study this <em>in vivo</em>, I use <em>Drosophila</em> salivary glands—specialized secretory organs that produce abundant essential proteins via endoreplication, generating polyploid cells with more than a thousand copies of the genome.
+                            </p>
+                            <p class="mb-0">
+                                Alongside bench research, I enjoy reading scientific literature, presenting at conferences, and mentoring undergraduate students on their projects. Outside the lab, you can find me exploring economics and physics, sketching, playing chess, watching sci-fi films, and experimenting in the kitchen.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="profile-card">
+                            <div class="profile-card-header">
+                                <i class="fas fa-dna text-accent me-2" aria-hidden="true"></i>
+                                <span>Research Profile</span>
+                            </div>
+                            <ul class="profile-meta-list list-unstyled mb-0">
+                                <li>
+                                    <span class="meta-key">Affiliation</span>
+                                    <span class="meta-val">Department of Biology, McGill University</span>
+                                </li>
+                                <li>
+                                    <span class="meta-key">Research Group</span>
+                                    <span class="meta-val"><a href="https://moonlabmcgill.wordpress.com" target="_blank" rel="noopener noreferrer" class="inline-accent-link">Moon Lab</a></span>
+                                </li>
+                                <li>
+                                    <span class="meta-key">Education</span>
+                                    <span class="meta-val">BS-MS in Biology, IISER Bhopal</span>
+                                </li>
+                                <li>
+                                    <span class="meta-key">Model Organism</span>
+                                    <span class="meta-val"><em>Drosophila melanogaster</em></span>
+                                </li>
+                                <li>
+                                    <span class="meta-key">Key Themes</span>
+                                    <span class="meta-val">E2F &middot; IRE1/UPR &middot; cytoDNA &middot; Nuclear Envelope</span>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
-                <div class="row gx-4 gx-lg-5 justify-content-center mt-5">
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="text-center">
-                            <i class="fas fa-microscope fa-3x text-primary mb-3"></i>
-                            <h5 class="text-white">Laboratory Research</h5>
+
+                <div class="row g-4 mt-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="pillar-card text-center h-100">
+                            <div class="pillar-icon"><i class="fas fa-microscope" aria-hidden="true"></i></div>
+                            <h5>Laboratory Research</h5>
+                            <p class="mb-0">Super-resolution STED, live-cell imaging, and TEM of polyploid secretory cells</p>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="text-center">
-                            <i class="fas fa-dna fa-3x text-primary mb-3"></i>
-                            <h5 class="text-white">Molecular Biology</h5>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="pillar-card text-center h-100">
+                            <div class="pillar-icon"><i class="fas fa-dna" aria-hidden="true"></i></div>
+                            <h5>Molecular Biology</h5>
+                            <p class="mb-0"><em>Drosophila</em> genetics, ER stress signaling, and unfolded protein response assays</p>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="text-center">
-                            <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
-                            <h5 class="text-white">Data Analysis</h5>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="pillar-card text-center h-100">
+                            <div class="pillar-icon"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+                            <h5>Data Analysis</h5>
+                            <p class="mb-0">Transcriptomics, 3D image quantification, and statistical modeling in R &amp; Python</p>
                         </div>
                     </div>
-                    <div class="col-lg-3 col-md-6 mb-4">
-                        <div class="text-center">
-                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
-                            <h5 class="text-white">Collaboration</h5>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="pillar-card text-center h-100">
+                            <div class="pillar-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+                            <h5>Mentorship</h5>
+                            <p class="mb-0">Collaborating across teams and guiding undergraduate researchers in the lab</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- Skills-->
-        <section class="skills-section bg-light" id="skills">
+
+        <!-- Skills -->
+        <section class="portfolio-section section-base" id="skills">
             <div class="container px-4 px-lg-5">
-                <div class="row gx-4 gx-lg-5 justify-content-center">
-                    <div class="col-lg-8 text-center mb-5">
-                        <h2 class="text-black">Research Skills & Techniques</h2>
-                        <p class="text-black-50">Laboratory techniques and analytical methods I specialize in</p>
-                    </div>
+                <div class="section-header text-center mb-5">
+                    <span class="section-eyebrow">Capabilities</span>
+                    <h2 class="section-title">Research Skills &amp; Techniques</h2>
+                    <p class="section-subtitle">Experimental, imaging, and computational workflows across my research</p>
                 </div>
-                <div class="row gx-4 gx-lg-5">
-                    <div class="col-lg-4 mb-4">
-                        <div class="card h-100">
-                            <div class="card-body text-center">
-                                <i class="fas fa-flask fa-3x text-primary mb-3"></i>
-                                <h5 class="card-title">Laboratory Techniques</h5>
-                                <p class="card-text">qPCR, Gel Electrophoresis, Western Blotting, Microscopy</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 mb-4">
-                        <div class="card h-100">
-                            <div class="card-body text-center">
-                                <i class="fas fa-laptop fa-3x text-primary mb-3"></i>
-                                <h5 class="card-title">Computational Biology</h5>
-                                <p class="card-text">R, Python, Bioinformatics, Statistical Analysis, Data Visualization, Sequence Analysis</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4 mb-4">
-                        <div class="card h-100">
-                            <div class="card-body text-center">
-                                <i class="fas fa-book fa-3x text-primary mb-3"></i>
-                                <h5 class="card-title">Research Methods</h5>
-                                <p class="card-text">Experimental Design, Scientific Writing and Presentation</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- Research-->
-        <section class="experience-section" id="research">
-            <div class="container px-4 px-lg-5">
-                <div class="row gx-4 gx-lg-5 justify-content-center">
-                    <div class="col-lg-8 text-center mb-5">
-                        <h2 class="text-white">Research Experience & Education</h2>
-                        <p class="text-white-50">My academic journey and research contributions</p>
-                    </div>
-                </div>
-                <div class="row gx-4 gx-lg-5">
-                    <div class="col-lg-6 mb-4">
-                        <div class="card h-100">
-                            <div class="card-body">
-                                <h5 class="card-title">PhD Student in Biology</h5>
-                                <h6 class="card-subtitle mb-2 text-muted">McGill University • 2023 - Present</h6>
-                                <p class="card-text">Conducting research on molecular mechanisms of cellular processes using Drosophila as a model organism. Decoding complex relationship between E2F activity, DNA damage and ER stress responses.Developing novel experimental approaches to study the salivary gland development in Drosophila.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 mb-4">
-                        <div class="card h-100">
-                            <div class="card-body">
-                                <h5 class="card-title">Graduate Student</h5>
-                                <h6 class="card-subtitle mb-2 text-muted">IISER Bhopal • 2017 - 2022</h6>
-                                <p class="card-text">BS-MS dual degree in Biology.</p>
+
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="skill-card h-100">
+                            <div class="skill-card-icon"><i class="fas fa-eye" aria-hidden="true"></i></div>
+                            <h3>Imaging &amp; Microscopy</h3>
+                            <p class="skill-card-desc">High-resolution visualization of nuclear envelope architecture, ER tubules, and cytoplasmic DNA.</p>
+                            <div class="tag-cloud">
+                                <span class="skill-tag">Super-Resolution (STED)</span>
+                                <span class="skill-tag">Confocal Microscopy</span>
+                                <span class="skill-tag">Live-Cell Imaging</span>
+                                <span class="skill-tag">TEM</span>
+                                <span class="skill-tag">3D Reconstruction</span>
+                                <span class="skill-tag">Fiji / ImageJ</span>
                             </div>
                         </div>
                     </div>
 
-                </div>
-            </div>
-        </section>
-        <!-- Projects-->
-        <section class="projects-section bg-light" id="projects">
-            <div class="container px-4 px-lg-5">
-                <div class="row gx-4 gx-lg-5 justify-content-center mb-5">
-                    <div class="col-lg-8 text-center">
-                        <h2 class="text-black">Research Projects & Publications</h2>
-                        <p class="text-black-50">Key research contributions and scientific work</p>
+                    <div class="col-lg-4">
+                        <div class="skill-card h-100">
+                            <div class="skill-card-icon"><i class="fas fa-flask" aria-hidden="true"></i></div>
+                            <h3>Molecular &amp; <em>Drosophila</em> Genetics</h3>
+                            <p class="skill-card-desc">In vivo genetic perturbation and biochemical probing of stress-response pathways.</p>
+                            <div class="tag-cloud">
+                                <span class="skill-tag"><em>Drosophila</em> Genetics</span>
+                                <span class="skill-tag">Salivary Gland Dissection</span>
+                                <span class="skill-tag">ER Stress &amp; UPR Assays</span>
+                                <span class="skill-tag">qPCR</span>
+                                <span class="skill-tag">Western Blotting</span>
+                                <span class="skill-tag">Gel Electrophoresis</span>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <!-- Featured Project Row-->
-                <div class="row gx-0 mb-4 mb-lg-5 align-items-center">
-                    <div class="col-xl-8 col-lg-7"><a href="https://doi.org/10.1093/genetics/iyaf190" target="_blank" rel="noopener"><img class="img-fluid mb-3 mb-lg-0" src="assets/img/Cover image.png" alt="Cellular Signaling Research" /></a></div>
-                    <div class="col-xl-4 col-lg-5">
-                        <div class="featured-text text-center text-lg-left">
-                            <h4>E2F deregulation compromises ER homeostasis by attenuating IRE1 activity</h4>
-                            <p class="text-black-50 mb-0"> E2F proteins are best known for regulating the cell cycle. However, they also influence other cellular processes, such as cell-type specification. The Drosophila mutants of an alternatively spliced form of E2F, de2f1b, have defects in the salivary gland. This study reveals that de2f1b mutations attenuate the IRE1 pathway, an ER-resident protein in the unfolded protein response. Importantly, IRE1-regulated ER homeostasis is essential not only for exocrine function of the salivary gland but also for preventing cytoplasmic DNA accumulation. These findings uncover a novel role for IRE1 and provide insights into why exocrine tissues are especially sensitive to E2F dysfunction.</p>
-                            <div class="mt-3">
-                                <span class="badge bg-primary me-2 mb-2">Drosophila</span>
-                                <span class="badge bg-primary me-2 mb-2">E2F</span>
-                                <span class="badge bg-primary mb-2">cytoDNA</span>
-                                <span class="badge bg-primary mb-2">IRE1</span>
-                                <span class="badge bg-primary mb-2">Endoplasmic Reticulum</span>
+
+                    <div class="col-lg-4">
+                        <div class="skill-card h-100">
+                            <div class="skill-card-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+                            <h3>Computational &amp; Analytical</h3>
+                            <p class="skill-card-desc">Quantitative workflows for genomics, differential expression, and experimental design.</p>
+                            <div class="tag-cloud">
+                                <span class="skill-tag">R</span>
+                                <span class="skill-tag">Python</span>
+                                <span class="skill-tag">Differential Expression</span>
+                                <span class="skill-tag">Sequence Analysis</span>
+                                <span class="skill-tag">Statistical Modeling</span>
+                                <span class="skill-tag">Data Visualization</span>
                             </div>
                         </div>
                     </div>
                 </div>
-                <!-- Project One Row-->
-                <div class="row gx-0 mb-5 mb-lg-0 justify-content-center">
-                    <div class="col-lg-6"><img class="img-fluid" src="assets/img/otefin.png" alt="Gene Expression Analysis" /></div>
+            </div>
+        </section>
+
+        <!-- Publications -->
+        <section class="portfolio-section section-surface" id="publications">
+            <div class="container px-4 px-lg-5">
+                <div class="section-header text-center mb-5">
+                    <span class="section-eyebrow">Peer-Reviewed Work</span>
+                    <h2 class="section-title">Publications</h2>
+                    <p class="section-subtitle">Published scientific articles and research outputs</p>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-lg-10">
+                        <article class="pub-card">
+                            <div class="pub-meta-row">
+                                <span class="pub-badge pub-badge-journal">GENETICS &middot; Oxford University Press</span>
+                                <span class="pub-badge">September 2025 &middot; Vol. 231, Issue 3</span>
+                                <span class="pub-badge pub-badge-role">First Author</span>
+                            </div>
+                            <h3 class="pub-title">
+                                A novel role for the E2F transcription factor and the ER stress sensor IRE1 in cytoplasmic DNA accumulation
+                            </h3>
+                            <p class="pub-authors">
+                                <strong>Arghya Das</strong>, Yining Li, Yiting Fan, Nam-Sung Moon
+                            </p>
+                            <p class="pub-summary">
+                                Demonstrates that <em>de2f1b</em> mutations compromise endoplasmic reticulum homeostasis in <em>Drosophila</em> salivary glands by attenuating the IRE1 unfolded protein response pathway. Shows that IRE1-dependent ER homeostasis is essential not only for exocrine secretory function, but also for preventing pathological cytoplasmic DNA accumulation.
+                            </p>
+                            <div class="pub-actions d-flex flex-wrap align-items-center gap-3">
+                                <a class="btn btn-accent btn-sm-pill" href="https://doi.org/10.1093/genetics/iyaf190" target="_blank" rel="noopener noreferrer">
+                                    <i class="fas fa-arrow-up-right-from-square me-2" aria-hidden="true"></i>Read Paper (DOI: 10.1093/genetics/iyaf190)
+                                </a>
+                                <button
+                                    type="button"
+                                    class="btn btn-ghost btn-sm-pill js-lightbox-trigger"
+                                    data-img="assets/img/Cover image.png"
+                                    data-title="E2F deregulation compromises ER homeostasis by attenuating IRE1 activity"
+                                    data-caption="Transcriptomic volcano plot and Drosophila salivary gland fluorescence microscopy from Das et al., Genetics (2025), showing reduced Xbp1-GFP/IRE1 signaling and cytoplasmic dsDNA accumulation in de2f1b and ire1-RNAi salivary glands."
+                                    data-doi="https://doi.org/10.1093/genetics/iyaf190"
+                                >
+                                    <i class="fas fa-expand me-2" aria-hidden="true"></i>Inspect Figure
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Experience & Education -->
+        <section class="portfolio-section section-base" id="research">
+            <div class="container px-4 px-lg-5">
+                <div class="section-header text-center mb-5">
+                    <span class="section-eyebrow">Academic Path</span>
+                    <h2 class="section-title">Research Experience &amp; Education</h2>
+                    <p class="section-subtitle">My academic training and current doctoral research</p>
+                </div>
+
+                <div class="row g-4">
                     <div class="col-lg-6">
-                        <div class="bg-black text-center h-100 project">
-                            <div class="d-flex h-100">
-                                <div class="project-text w-100 my-auto text-center text-lg-left">
-                                    <h4 class="text-white">Studying nuclear envelope and ER dynamics</h4>
-                                    <p class="mb-0 text-white-50">Analysis of Nuclear Envelope dynamics using Super Resolution Microscopy in highly polyploid Drosophila cells. The ER structure is highly dynamic, studying ER structure in this highly polyploid cells would reveal novel membrane synthesis mechanisms</p>
-                                        <span class="badge bg-light text-dark me-2 mb-2">Microscopy</span>
-                                        <span class="badge bg-light text-dark me-2 mb-2">Super Resolution</span>
-                                        <span class="badge bg-light text-dark mb-2">STED</span>
-                                        <span class="badge bg-light text-dark mb-2">3D reconstruction</span>
-                                        <span class="badge bg-light text-dark mb-2">Live imaging</span>
-                                    </div>
-                                    <hr class="d-none d-lg-block mb-0 ms-0" />
-                                </div>
+                        <div class="timeline-card h-100">
+                            <div class="timeline-card-top">
+                                <span class="timeline-date">2023 &ndash; Present</span>
+                                <span class="timeline-badge">Doctoral Research</span>
                             </div>
+                            <h3 class="timeline-role">PhD Student in Biology</h3>
+                            <div class="timeline-org">
+                                <i class="fas fa-university me-2 text-accent" aria-hidden="true"></i>McGill University &middot; Moon Lab &middot; Montréal, Canada
+                            </div>
+                            <ul class="timeline-list mb-0">
+                                <li>Investigating molecular mechanisms of cellular stress responses using <em>Drosophila</em> salivary glands as an <em>in vivo</em> model organism.</li>
+                                <li>Decoding the complex relationship between E2F activity, DNA damage, cytoplasmic DNA leakage, and IRE1-mediated ER stress responses.</li>
+                                <li>Developing super-resolution and live-imaging approaches to study ER and nuclear envelope remodeling in highly polyploid cells.</li>
+                            </ul>
                         </div>
                     </div>
-                </div>
-                <!-- Project Two Row-->
-                <div class="row gx-0 justify-content-center">
-                    <div class="col-lg-6"><img class="img-fluid" src="assets/img/sec23.png" alt="CytoDNA and ER stress response" /></div>
-                    <div class="col-lg-6 order-lg-first">
-                        <div class="bg-black text-center h-100 project">
-                            <div class="d-flex h-100">
-                                <div class="project-text w-100 my-auto text-center text-lg-right">
-                                    <h4 class="text-white">cytoDNA and ER stress</h4>
-                                    <p class="mb-0 text-white-50"> Physical Interaction between cytoDNA and ER. By inhibiting different protein processing in the ER, I am studying which can affect the structure of ER and if it can lead to more leakage of cytoDNA</p>
-                                    <div class="mt-3">
-                                        <span class="badge bg-light text-dark me-2 mb-2">TEM</span>
-                                        <span class="badge bg-light text-dark me-2 mb-2">Super Resolution Microscopy</span>
-                                        <span class="badge bg-light text-dark mb-2">Molecular Modeling</span>
-                                        <span class="badge bg-light text-dark mb-2">Genetics</span>
-                                        <span class="badge bg-light text-dark mb-2">Biophysics</span>
-                                        <span class="badge bg-light text-dark mb-2">Protein-Protein Interaction</span>
-                                        
-                                    </div>
-                                    <hr class="d-none d-lg-block mb-0 me-0" />
-                                </div>
+
+                    <div class="col-lg-6">
+                        <div class="timeline-card h-100">
+                            <div class="timeline-card-top">
+                                <span class="timeline-date">2017 &ndash; 2022</span>
+                                <span class="timeline-badge">Undergraduate &amp; Master's</span>
                             </div>
+                            <h3 class="timeline-role">BS-MS Dual Degree in Biology</h3>
+                            <div class="timeline-org">
+                                <i class="fas fa-graduation-cap me-2 text-accent" aria-hidden="true"></i>Indian Institute of Science Education and Research (IISER) Bhopal &middot; India
+                            </div>
+                            <ul class="timeline-list mb-0">
+                                <li>Completed the five-year integrated BS-MS program with a major in Biological Sciences.</li>
+                                <li>Built a strong interdisciplinary foundation across molecular biology, cell biology, genetics, and quantitative data analysis.</li>
+                                <li>Trained in independent hypothesis-driven research, experimental design, and scientific writing.</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <!-- Contact-->
-        <section class="contact-section bg-black" id="contact">
+
+        <!-- Research Projects -->
+        <section class="portfolio-section section-surface" id="projects">
             <div class="container px-4 px-lg-5">
-                <div class="row gx-4 px-lg-5 justify-content-center mb-5">
-                    <div class="col-lg-8 text-center">
-                        <h2 class="text-white">Get In Touch</h2>
-                        <p class="text-white-50">I'm always interested in scientific discussions</p>
-                    </div>
+                <div class="section-header text-center mb-4">
+                    <span class="section-eyebrow">Selected Work</span>
+                    <h2 class="section-title">Research Projects</h2>
+                    <p class="section-subtitle">Click any figure to inspect it at full resolution</p>
                 </div>
-                <div class="row gx-4 gx-lg-5">
-                    <div class="col-md-4 mb-3 mb-md-0">
-                        <div class="card py-4 h-100">
-                            <div class="card-body text-center">
-                                <i class="fas fa-map-marked-alt text-primary mb-2"></i>
-                                <h4 class="text-uppercase m-0">Location</h4>
-                                <hr class="my-4 mx-auto" />
-                                <div class="small text-black-50">Montréal, Quebec, Canada</div>
+
+                <!-- Project Filter Pills -->
+                <div class="project-filters d-flex flex-wrap justify-content-center gap-2 mb-5" role="group" aria-label="Filter research projects">
+                    <button type="button" class="filter-pill active" data-filter="all">All Projects</button>
+                    <button type="button" class="filter-pill" data-filter="er-ire1">E2F &amp; IRE1</button>
+                    <button type="button" class="filter-pill" data-filter="microscopy">Super-Resolution Microscopy</button>
+                    <button type="button" class="filter-pill" data-filter="cytodna">cytoDNA &amp; ER Stress</button>
+                </div>
+
+                <!-- Project 1 -->
+                <article class="project-showcase mb-5" data-tags="er-ire1 cytodna">
+                    <div class="row g-0 align-items-stretch">
+                        <div class="col-lg-7">
+                            <div class="project-figure-wrap project-figure-light-mat h-100">
+                                <button
+                                    type="button"
+                                    class="figure-zoom-btn js-lightbox-trigger"
+                                    data-img="assets/img/Cover image.png"
+                                    data-title="E2F deregulation compromises ER homeostasis by attenuating IRE1 activity"
+                                    data-caption="Volcano plot of differentially expressed genes alongside fluorescence microscopy of Drosophila salivary glands showing attenuated IRE1/Xbp1-GFP activity and cytoplasmic dsDNA accumulation."
+                                    data-doi="https://doi.org/10.1093/genetics/iyaf190"
+                                    aria-label="Inspect figure for E2F deregulation and IRE1 activity"
+                                >
+                                    <img
+                                        class="img-fluid project-img"
+                                        src="assets/img/Cover image.png"
+                                        alt="Volcano plot and Drosophila salivary gland fluorescence microscopy figure showing E2F deregulation, IRE1 attenuation, and cytoplasmic dsDNA accumulation"
+                                    />
+                                    <span class="figure-zoom-badge">
+                                        <i class="fas fa-magnifying-glass-plus me-1" aria-hidden="true"></i>Zoom Figure
+                                    </span>
+                                </button>
                             </div>
                         </div>
-                    </div>
-                    <div class="col-md-4 mb-3 mb-md-0">
-                        <div class="card py-4 h-100">
-                            <div class="card-body text-center">
-                                <i class="fas fa-envelope text-primary mb-2"></i>
-                                <h4 class="text-uppercase m-0">Email</h4>
-                                <hr class="my-4 mx-auto" />
-                                <div class="small text-black-50"><a href="mailto:arghya.das@mail.mcgill.ca">arghya.das@mail.mcgill.ca</a></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-4 mb-3 mb-md-0">
-                        <div class="card py-4 h-100">
-                            <div class="card-body text-center">
-                                <i class="fas fa-university text-primary mb-2"></i>
-                                <h4 class="text-uppercase m-0">Department</h4>
-                                <hr class="my-4 mx-auto" />
-                    
-                                <div class="small text-black-50 mt-2">
-                                    <a href="https://moonlabmcgill.wordpress.com" target="_blank" class="text-decoration-none">
-                                        <i class="fas fa-flask me-1"></i>Moon Lab
+                        <div class="col-lg-5">
+                            <div class="project-body h-100 d-flex flex-column justify-content-center">
+                                <div class="project-kicker mb-2">Published in <em>GENETICS</em> (2025)</div>
+                                <h3>E2F deregulation compromises ER homeostasis by attenuating IRE1 activity</h3>
+                                <p>
+                                    <em>Drosophila</em> mutants of an alternatively spliced form of E2F (<em>de2f1b</em>) exhibit severe salivary gland defects. We found that <em>de2f1b</em> loss attenuates the ER-resident stress sensor IRE1, compromising both exocrine secretory function and the prevention of cytoplasmic DNA accumulation—explaining why secretory tissues are particularly sensitive to E2F dysfunction.
+                                </p>
+                                <div class="tag-cloud mb-4">
+                                    <span class="skill-tag"><em>Drosophila</em></span>
+                                    <span class="skill-tag">E2F / de2f1b</span>
+                                    <span class="skill-tag">cytoDNA</span>
+                                    <span class="skill-tag">IRE1</span>
+                                    <span class="skill-tag">ER Homeostasis</span>
+                                </div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a class="btn btn-accent btn-sm-pill" href="https://doi.org/10.1093/genetics/iyaf190" target="_blank" rel="noopener noreferrer">
+                                        <i class="fas fa-arrow-up-right-from-square me-2" aria-hidden="true"></i>Read Paper
                                     </a>
+                                    <button
+                                        type="button"
+                                        class="btn btn-ghost btn-sm-pill js-lightbox-trigger"
+                                        data-img="assets/img/Cover image.png"
+                                        data-title="E2F deregulation compromises ER homeostasis by attenuating IRE1 activity"
+                                        data-caption="Volcano plot of differentially expressed genes alongside fluorescence microscopy of Drosophila salivary glands showing attenuated IRE1/Xbp1-GFP activity and cytoplasmic dsDNA accumulation."
+                                        data-doi="https://doi.org/10.1093/genetics/iyaf190"
+                                    >
+                                        <i class="fas fa-expand me-2" aria-hidden="true"></i>Zoom Figure
+                                    </button>
                                 </div>
-                                <div class="small text-black-50">Department of Biology, McGill University</div>
                             </div>
                         </div>
                     </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-showcase mb-5" data-tags="microscopy">
+                    <div class="row g-0 align-items-stretch">
+                        <div class="col-lg-6">
+                            <div class="project-figure-wrap h-100">
+                                <button
+                                    type="button"
+                                    class="figure-zoom-btn js-lightbox-trigger"
+                                    data-img="assets/img/otefin-web.jpg"
+                                    data-title="Studying nuclear envelope and ER dynamics"
+                                    data-caption="Super-resolution fluorescence microscopy of a highly polyploid Drosophila salivary gland nucleus, highlighting polytene chromosomes (magenta) and the nuclear envelope (green)."
+                                    aria-label="Inspect super-resolution microscopy image of nuclear envelope dynamics"
+                                >
+                                    <img
+                                        class="img-fluid project-img"
+                                        src="assets/img/otefin-web.jpg"
+                                        loading="lazy"
+                                        alt="Super-resolution fluorescence microscopy of a polyploid Drosophila salivary gland nucleus showing polytene chromosomes in magenta and the nuclear envelope in green"
+                                    />
+                                    <span class="figure-zoom-badge">
+                                        <i class="fas fa-magnifying-glass-plus me-1" aria-hidden="true"></i>Zoom Figure
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="project-body h-100 d-flex flex-column justify-content-center">
+                                <div class="project-kicker mb-2">Ongoing Research</div>
+                                <h3>Studying nuclear envelope and ER dynamics</h3>
+                                <p>
+                                    Analysis of nuclear envelope and endoplasmic reticulum dynamics using super-resolution microscopy in highly polyploid <em>Drosophila</em> cells. Because ER architecture undergoes continuous remodeling, tracking ER structure in these giant polyploid cells can uncover novel mechanisms of membrane synthesis and nuclear boundary maintenance.
+                                </p>
+                                <div class="tag-cloud mb-4">
+                                    <span class="skill-tag">Microscopy</span>
+                                    <span class="skill-tag">Super-Resolution</span>
+                                    <span class="skill-tag">STED</span>
+                                    <span class="skill-tag">3D Reconstruction</span>
+                                    <span class="skill-tag">Live Imaging</span>
+                                </div>
+                                <div>
+                                    <button
+                                        type="button"
+                                        class="btn btn-ghost btn-sm-pill js-lightbox-trigger"
+                                        data-img="assets/img/otefin-web.jpg"
+                                        data-title="Studying nuclear envelope and ER dynamics"
+                                        data-caption="Super-resolution fluorescence microscopy of a highly polyploid Drosophila salivary gland nucleus, highlighting polytene chromosomes (magenta) and the nuclear envelope (green)."
+                                    >
+                                        <i class="fas fa-expand me-2" aria-hidden="true"></i>Inspect Microscopy Image
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-showcase" data-tags="cytodna microscopy er-ire1">
+                    <div class="row g-0 align-items-stretch">
+                        <div class="col-lg-6 order-lg-2">
+                            <div class="project-figure-wrap h-100">
+                                <button
+                                    type="button"
+                                    class="figure-zoom-btn js-lightbox-trigger"
+                                    data-img="assets/img/sec23.png"
+                                    data-title="cytoDNA and ER stress"
+                                    data-caption="Fluorescence microscopy of Drosophila salivary gland cells showing ER network morphology (green), nuclear chromatin (gray/magenta), and cytoplasmic DNA puncta (magenta)."
+                                    aria-label="Inspect microscopy image for cytoDNA and ER stress project"
+                                >
+                                    <img
+                                        class="img-fluid project-img"
+                                        src="assets/img/sec23.png"
+                                        loading="lazy"
+                                        alt="Fluorescence microscopy showing endoplasmic reticulum network in green and cytoplasmic DNA puncta in magenta inside Drosophila salivary gland cells"
+                                    />
+                                    <span class="figure-zoom-badge">
+                                        <i class="fas fa-magnifying-glass-plus me-1" aria-hidden="true"></i>Zoom Figure
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 order-lg-1">
+                            <div class="project-body h-100 d-flex flex-column justify-content-center">
+                                <div class="project-kicker mb-2">Ongoing Research</div>
+                                <h3>cytoDNA and ER stress</h3>
+                                <p>
+                                    Investigating the physical interaction between cytoplasmic DNA and the endoplasmic reticulum. By selectively inhibiting ER protein-processing pathways, this project examines how ER structural remodeling alters membrane integrity and drives cytoDNA leakage into the cytoplasm.
+                                </p>
+                                <div class="tag-cloud mb-4">
+                                    <span class="skill-tag">TEM</span>
+                                    <span class="skill-tag">Super-Resolution Microscopy</span>
+                                    <span class="skill-tag">Molecular Modeling</span>
+                                    <span class="skill-tag">Genetics</span>
+                                    <span class="skill-tag">Biophysics</span>
+                                    <span class="skill-tag">Protein&ndash;Protein Interaction</span>
+                                </div>
+                                <div>
+                                    <button
+                                        type="button"
+                                        class="btn btn-ghost btn-sm-pill js-lightbox-trigger"
+                                        data-img="assets/img/sec23.png"
+                                        data-title="cytoDNA and ER stress"
+                                        data-caption="Fluorescence microscopy of Drosophila salivary gland cells showing ER network morphology (green), nuclear chromatin (gray/magenta), and cytoplasmic DNA puncta (magenta)."
+                                    >
+                                        <i class="fas fa-expand me-2" aria-hidden="true"></i>Inspect Microscopy Image
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="portfolio-section section-base" id="contact">
+            <div class="container px-4 px-lg-5">
+                <div class="section-header text-center mb-5">
+                    <span class="section-eyebrow">Connect</span>
+                    <h2 class="section-title">Get In Touch</h2>
+                    <p class="section-subtitle">Always open to scientific discussions, collaborations, and mentoring inquiries</p>
                 </div>
-                <div class="social d-flex justify-content-center mt-4">
-                    <a class="mx-2" href="#!"><i class="fab fa-researchgate"></i></a>
-                    <a class="mx-2" href="https://www.linkedin.com/in/arghyad423" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                    <a class="mx-2" href="#!"><i class="fab fa-twitter"></i></a>
-                    <a class="mx-2" href="#!"><i class="fab fa-github"></i></a>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="contact-card text-center h-100">
+                            <div class="contact-card-icon"><i class="fas fa-map-marked-alt" aria-hidden="true"></i></div>
+                            <h4>Location</h4>
+                            <hr class="contact-divider mx-auto" />
+                            <p class="mb-0">Montréal, Quebec, Canada</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="contact-card text-center h-100">
+                            <div class="contact-card-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+                            <h4>Email</h4>
+                            <hr class="contact-divider mx-auto" />
+                            <p class="mb-3">
+                                <a href="mailto:arghya.das@mail.mcgill.ca" class="inline-accent-link">arghya.das@mail.mcgill.ca</a>
+                            </p>
+                            <button type="button" class="btn btn-copy-email" id="copyEmailBtn" data-email="arghya.das@mail.mcgill.ca">
+                                <i class="far fa-copy me-1" aria-hidden="true"></i><span>Copy Email</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="contact-card text-center h-100">
+                            <div class="contact-card-icon"><i class="fas fa-university" aria-hidden="true"></i></div>
+                            <h4>Department</h4>
+                            <hr class="contact-divider mx-auto" />
+                            <p class="mb-1">
+                                <a href="https://moonlabmcgill.wordpress.com" target="_blank" rel="noopener noreferrer" class="inline-accent-link">
+                                    <i class="fas fa-flask me-1" aria-hidden="true"></i>Moon Lab
+                                </a>
+                            </p>
+                            <p class="mb-0">Department of Biology, McGill University</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links d-flex justify-content-center gap-3 mt-5">
+                    <a class="social-btn" href="https://www.linkedin.com/in/arghyad423" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
+                    </a>
+                    <a class="social-btn" href="https://github.com/arghyad42" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" title="GitHub">
+                        <i class="fab fa-github" aria-hidden="true"></i>
+                    </a>
+                    <a class="social-btn" href="mailto:arghya.das@mail.mcgill.ca" aria-label="Send email to Arghya Das" title="Email">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                    </a>
+                    <!-- Add your exact URLs below when ready:
+                    <a class="social-btn" href="https://scholar.google.com/..." target="_blank" rel="noopener noreferrer" aria-label="Google Scholar profile" title="Google Scholar"><i class="fas fa-graduation-cap" aria-hidden="true"></i></a>
+                    <a class="social-btn" href="https://www.researchgate.net/profile/..." target="_blank" rel="noopener noreferrer" aria-label="ResearchGate profile" title="ResearchGate"><i class="fab fa-researchgate" aria-hidden="true"></i></a>
+                    <a class="social-btn" href="https://orcid.org/..." target="_blank" rel="noopener noreferrer" aria-label="ORCID profile" title="ORCID"><i class="fab fa-orcid" aria-hidden="true"></i></a>
+                    -->
                 </div>
             </div>
         </section>
-        <!-- Footer-->
-        <footer class="footer bg-black small text-center text-white-50">
+
+        <!-- Footer -->
+        <footer class="footer-section text-center">
             <div class="container px-4 px-lg-5">
-                <p class="mb-0">Copyright &copy; Arghya Das 2025. All rights reserved.</p>
-                <p class="mb-0 mt-2">Dedicated to advancing scientific knowledge through research</p>
+                <p class="mb-1">Copyright &copy; Arghya Das 2026. All rights reserved.</p>
+                <p class="mb-0 footer-tagline">Dedicated to advancing cellular and molecular biology through research</p>
             </div>
         </footer>
-        <!-- Bootstrap core JS-->
+
+        <!-- Figure Lightbox Modal -->
+        <div class="modal fade" id="figureLightboxModal" tabindex="-1" aria-labelledby="lightboxModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content lightbox-content">
+                    <div class="modal-header lightbox-header">
+                        <h5 class="modal-title" id="lightboxModalTitle">Research Figure</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body text-center p-3 p-md-4">
+                        <img src="" alt="" id="lightboxModalImg" class="img-fluid lightbox-img rounded" />
+                        <p id="lightboxModalCaption" class="lightbox-caption mt-3 mb-0"></p>
+                    </div>
+                    <div class="modal-footer lightbox-footer justify-content-between">
+                        <span class="lightbox-hint">Press <kbd>Esc</kbd> or click outside to close</span>
+                        <div class="d-flex gap-2">
+                            <a href="#" id="lightboxDoiBtn" class="btn btn-accent btn-sm-pill d-none" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-arrow-up-right-from-square me-1" aria-hidden="true"></i>Read Paper
+                            </a>
+                            <button type="button" class="btn btn-ghost btn-sm-pill" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap core JS -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-        <!-- Core theme JS-->
+        <!-- Core theme JS -->
         <script src="js/scripts.js"></script>
     </body>
 </html>

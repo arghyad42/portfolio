@@ -1,285 +1,173 @@
 /*!
-* Start Bootstrap - Grayscale v7.0.5 (https://startbootstrap.com/theme/grayscale)
-* Copyright 2013-2022 Start Bootstrap
-* Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-grayscale/blob/master/LICENSE)
-*/
-//
-// Scripts
-// 
+ * Arghya Das — Biology Research Portfolio Scripts
+ */
 
-window.addEventListener('DOMContentLoaded', event => {
+window.addEventListener('DOMContentLoaded', () => {
+    const mainNav = document.querySelector('#mainNav');
+    const scrollProgress = document.querySelector('#scrollProgress');
 
-    // Navbar shrink function
-    var navbarShrink = function () {
-        const navbarCollapsible = document.body.querySelector('#mainNav');
-        if (!navbarCollapsible) {
-            return;
-        }
-        if (window.scrollY === 0) {
-            navbarCollapsible.classList.remove('navbar-shrink')
-        } else {
-            navbarCollapsible.classList.add('navbar-shrink')
+    // Navbar shrink & scroll progress bar
+    const handleScroll = () => {
+        if (mainNav) {
+            mainNav.classList.toggle('navbar-shrink', window.scrollY > 24);
         }
 
+        if (scrollProgress) {
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+            scrollProgress.style.width = `${pct}%`;
+        }
     };
 
-    // Shrink the navbar 
-    navbarShrink();
-
-    // Shrink the navbar when page is scrolled
-    document.addEventListener('scroll', navbarShrink);
+    handleScroll();
+    document.addEventListener('scroll', handleScroll, { passive: true });
 
     // Activate Bootstrap scrollspy on the main nav element
-    const mainNav = document.body.querySelector('#mainNav');
-    if (mainNav) {
+    if (mainNav && typeof bootstrap !== 'undefined') {
         new bootstrap.ScrollSpy(document.body, {
             target: '#mainNav',
-            offset: 74,
+            offset: 95,
         });
-    };
+    }
 
-    // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler');
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    );
-    responsiveNavItems.map(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
-            if (window.getComputedStyle(navbarToggler).display !== 'none') {
-                navbarToggler.click();
-            }
+    // Collapse responsive navbar when a nav link is clicked
+    const navbarToggler = document.querySelector('.navbar-toggler');
+    const navbarCollapse = document.querySelector('#navbarResponsive');
+    if (navbarToggler && navbarCollapse && typeof bootstrap !== 'undefined') {
+        document.querySelectorAll('#navbarResponsive .nav-link, #navbarResponsive .btn-nav-cv').forEach((item) => {
+            item.addEventListener('click', () => {
+                if (window.getComputedStyle(navbarToggler).display !== 'none' && navbarCollapse.classList.contains('show')) {
+                    const collapseInstance = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+                    collapseInstance.hide();
+                }
+            });
         });
-    });
+    }
 
-    // Portfolio-specific enhancements
-    initializePortfolio();
+    // Section reveal on scroll
+    initializeSectionReveal();
 
+    // Project filter pills
+    initializeProjectFilters();
+
+    // Figure lightbox modal
+    initializeFigureLightbox();
+
+    // Copy email button
+    initializeCopyEmail();
 });
 
-// Portfolio initialization function
-function initializePortfolio() {
-    
-    // Add fade-in animation to sections
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
+function initializeSectionReveal() {
+    const sections = document.querySelectorAll('section.portfolio-section');
+    if (!('IntersectionObserver' in window)) {
+        return;
+    }
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in-up');
-            }
-        });
-    }, observerOptions);
+    const observer = new IntersectionObserver(
+        (entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
 
-    // Observe all sections
-    document.querySelectorAll('section').forEach(section => {
+    sections.forEach((section) => {
+        section.classList.add('reveal-section');
         observer.observe(section);
     });
+}
 
-    // Add typing effect to masthead
-    const mastheadTitle = document.querySelector('.masthead h1');
-    if (mastheadTitle) {
-        typeWriter(mastheadTitle, 'Arghya Das', 100);
+function initializeProjectFilters() {
+    const filterButtons = document.querySelectorAll('.project-filters .filter-pill');
+    const projects = document.querySelectorAll('#projects .project-showcase');
+    if (!filterButtons.length || !projects.length) {
+        return;
     }
 
-    // Add skill progress bars
-    initializeSkillBars();
+    filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filter = btn.dataset.filter;
 
-    // Add project filtering (if needed)
-    initializeProjectFilter();
+            filterButtons.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
 
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+            projects.forEach((card) => {
+                const tags = (card.dataset.tags || '').split(/\s+/);
+                const matches = filter === 'all' || tags.includes(filter);
+                card.classList.toggle('is-hidden', !matches);
+            });
+        });
+    });
+}
+
+function initializeFigureLightbox() {
+    const modalEl = document.querySelector('#figureLightboxModal');
+    if (!modalEl || typeof bootstrap === 'undefined') {
+        return;
+    }
+
+    const modal = new bootstrap.Modal(modalEl);
+    const modalTitle = modalEl.querySelector('#lightboxModalTitle');
+    const modalImg = modalEl.querySelector('#lightboxModalImg');
+    const modalCaption = modalEl.querySelector('#lightboxModalCaption');
+    const modalDoiBtn = modalEl.querySelector('#lightboxDoiBtn');
+
+    document.querySelectorAll('.js-lightbox-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+            const { img, title, caption, doi } = trigger.dataset;
+            modalTitle.textContent = title || 'Research Figure';
+            modalImg.src = img || '';
+            modalImg.alt = title || 'Research Figure';
+            modalCaption.textContent = caption || '';
+
+            if (doi) {
+                modalDoiBtn.href = doi;
+                modalDoiBtn.classList.remove('d-none');
+            } else {
+                modalDoiBtn.href = '#';
+                modalDoiBtn.classList.add('d-none');
             }
+
+            modal.show();
         });
     });
+}
 
-    // Add parallax effect to masthead
-    window.addEventListener('scroll', () => {
-        const scrolled = window.pageYOffset;
-        const masthead = document.querySelector('.masthead');
-        if (masthead) {
-            masthead.style.transform = `translateY(${scrolled * 0.5}px)`;
+function initializeCopyEmail() {
+    const copyBtn = document.querySelector('#copyEmailBtn');
+    if (!copyBtn) {
+        return;
+    }
+
+    const labelSpan = copyBtn.querySelector('span');
+    let resetTimer = null;
+
+    copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.dataset.email;
+        if (!email) {
+            return;
         }
-    });
 
-    // Add counter animation for skills
-    animateCounters();
+        try {
+            await navigator.clipboard.writeText(email);
+            copyBtn.classList.add('copied');
+            if (labelSpan) {
+                labelSpan.textContent = 'Copied!';
+            }
 
-    // Add research-specific animations
-    initializeResearchAnimations();
-}
-
-// Typewriter effect function
-function typeWriter(element, text, speed) {
-    let i = 0;
-    element.innerHTML = '';
-    
-    function type() {
-        if (i < text.length) {
-            element.innerHTML += text.charAt(i);
-            i++;
-            setTimeout(type, speed);
-        }
-    }
-    
-    type();
-}
-
-// Initialize skill bars
-function initializeSkillBars() {
-    const skillCards = document.querySelectorAll('.skills-section .card');
-    
-    skillCards.forEach((card, index) => {
-        card.style.opacity = '0';
-        card.style.transform = 'translateY(20px)';
-        
-        setTimeout(() => {
-            card.style.transition = 'all 0.6s ease';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-        }, index * 200);
-    });
-}
-
-// Initialize project filter
-function initializeProjectFilter() {
-    // This can be expanded to add filtering functionality
-    // For now, just add hover effects
-    const projectImages = document.querySelectorAll('.projects-section img');
-    
-    projectImages.forEach(img => {
-        img.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.05)';
-        });
-        
-        img.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1)';
-        });
-    });
-}
-
-// Animate counters
-function animateCounters() {
-    const counters = document.querySelectorAll('.counter');
-    
-    const animateCounter = (counter) => {
-        const target = parseInt(counter.getAttribute('data-target'));
-        const count = parseInt(counter.innerText);
-        const increment = target / 100;
-        
-        if (count < target) {
-            counter.innerText = Math.ceil(count + increment);
-            setTimeout(() => animateCounter(counter), 20);
-        } else {
-            counter.innerText = target;
-        }
-    };
-    
-    counters.forEach(counter => {
-        animateCounter(counter);
-    });
-}
-
-// Initialize research-specific animations
-function initializeResearchAnimations() {
-    // Add microscope icon animation
-    const microscopeIcon = document.querySelector('.fa-microscope');
-    if (microscopeIcon) {
-        microscopeIcon.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.2) rotate(5deg)';
-            this.style.transition = 'all 0.3s ease';
-        });
-        
-        microscopeIcon.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1) rotate(0deg)';
-        });
-    }
-
-    // Add DNA icon animation
-    const dnaIcon = document.querySelector('.fa-dna');
-    if (dnaIcon) {
-        dnaIcon.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.2)';
-            this.style.transition = 'all 0.3s ease';
-        });
-        
-        dnaIcon.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1)';
-        });
-    }
-
-    // Add chart icon animation
-    const chartIcon = document.querySelector('.fa-chart-line');
-    if (chartIcon) {
-        chartIcon.addEventListener('mouseenter', function() {
-            this.style.transform = 'scale(1.2)';
-            this.style.transition = 'all 0.3s ease';
-        });
-        
-        chartIcon.addEventListener('mouseleave', function() {
-            this.style.transform = 'scale(1)';
-        });
-    }
-}
-
-// Add loading animation
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-    
-    // Add staggered animation to cards
-    const cards = document.querySelectorAll('.card');
-    cards.forEach((card, index) => {
-        setTimeout(() => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            
-            setTimeout(() => {
-                card.style.transition = 'all 0.6s ease';
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
-            }, 100);
-        }, index * 100);
-    });
-});
-
-// Add scroll-triggered animations
-function handleScrollAnimations() {
-    const elements = document.querySelectorAll('.animate-on-scroll');
-    
-    elements.forEach(element => {
-        const elementTop = element.getBoundingClientRect().top;
-        const elementVisible = 150;
-        
-        if (elementTop < window.innerHeight - elementVisible) {
-            element.classList.add('animate');
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => {
+                copyBtn.classList.remove('copied');
+                if (labelSpan) {
+                    labelSpan.textContent = 'Copy Email';
+                }
+            }, 2000);
+        } catch {
+            window.location.href = `mailto:${email}`;
         }
     });
 }
-
-// Throttle scroll events for performance
-function throttle(func, limit) {
-    let inThrottle;
-    return function() {
-        const args = arguments;
-        const context = this;
-        if (!inThrottle) {
-            func.apply(context, args);
-            inThrottle = true;
-            setTimeout(() => inThrottle = false, limit);
-        }
-    }
-}
-
-// Add scroll event listener with throttling
-window.addEventListener('scroll', throttle(handleScrollAnimations, 100));
